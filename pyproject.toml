@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-query-doctor"
+version = "0.1.0"
+description = "Detect N+1, duplicate, and slow ORM queries in Django development and pytest suites"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Javad Lavaei", email = "mohammadjavad.lavaei@gmail.com" }]
+dependencies = ["Django>=4.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.entry-points.pytest11]
+query_doctor = "query_doctor.pytest_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
