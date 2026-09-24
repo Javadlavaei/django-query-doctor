@@ -45,6 +45,21 @@ with diagnose_queries(N_PLUS_ONE_THRESHOLD=3) as doctor:
 print(doctor.report().issues)
 ```
 
+## Pytest Plugin
+
+The package registers a `query_doctor` fixture automatically:
+
+```python
+def test_book_list_no_n_plus_one(query_doctor):
+    with query_doctor.assert_no_n_plus_one():
+        names = [b.author.name for b in Book.objects.select_related("author")]
+    assert names
+
+def test_book_list_budget(query_doctor):
+    with query_doctor.assert_max_queries(3):
+        list(Book.objects.select_related("author"))
+```
+
 ## License
 
 MIT
