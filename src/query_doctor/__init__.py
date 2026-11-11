@@ -1,4 +1,4 @@
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from query_doctor.analyzer import Issue, QueryReport, analyze_queries
 from query_doctor.collector import QueryCollector, QueryRecord, diagnose_queries

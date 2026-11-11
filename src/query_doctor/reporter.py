@@ -5,18 +5,22 @@ import json
 from query_doctor.analyzer import QueryReport
 
 
-def format_text_report(report: QueryReport, label: str = "") -> str:
+def format_text_report(report: QueryReport, label: str = "", *, color: bool = False) -> str:
     header = f"[query-doctor] {label + ' — ' if label else ''}{report.total_queries} queries in {report.total_ms:.1f}ms"
     if not report.issues:
         return f"{header} (ok)"
     lines = [header]
+    colors = {"n_plus_one": "\033[31m", "slow": "\033[33m", "duplicate": "\033[36m"}
+    reset = "\033[0m"
     for issue in report.issues:
         loc = f" @ {issue.callsite}" if issue.callsite else ""
-        lines.append(f"  [{issue.kind.upper()}] {issue.count}x ({issue.total_ms:.1f}ms){loc}")
+        tag = f"[{issue.kind.upper()}]"
+        if color and issue.kind in colors:
+            tag = f"{colors[issue.kind]}{tag}{reset}"
+        lines.append(f"  {tag} {issue.count}x ({issue.total_ms:.1f}ms){loc}")
         lines.append(f"    {issue.hint}")
         if issue.sql_sample:
-            snippet = issue.sql_sample[:140]
-            lines.append(f"    SQL: {snippet}")
+            lines.append(f"    SQL: {issue.sql_sample[:140]}")
     return "\n".join(lines)
 
 
