@@ -1,8 +1,8 @@
 import os
 
 import django
-from django.core.management import call_command
 import pytest
+from django.core.management import call_command
 
 
 def pytest_configure():

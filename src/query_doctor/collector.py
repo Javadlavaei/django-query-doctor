@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
-import time
+from typing import Self
 
 from django.db import connection
 
@@ -33,7 +34,7 @@ class QueryCollector:
                 )
             )
 
-    def __enter__(self) -> QueryCollector:
+    def __enter__(self) -> Self:
         self._wrapper_cm = self._conn.execute_wrapper(self._execute_wrapper)
         self._wrapper_cm.__enter__()
         return self

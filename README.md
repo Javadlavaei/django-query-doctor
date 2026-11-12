@@ -28,7 +28,7 @@ QUERY_DOCTOR = {
 Example warning log:
 
 ```text
-[query-doctor] GET /books/ — 5 queries in 12.4ms
+[query-doctor] GET /books/ - 5 queries in 12.4ms
   [N_PLUS_ONE] 4x (9.8ms) @ views.py:18 in book_list
     Repeated filter query on 'library_author' (4x). Consider prefetch_related() or select_related().
     SQL: SELECT "library_author"."id", "library_author"."name" FROM "library_author" WHERE "library_author"."id" = ? LIMIT ?

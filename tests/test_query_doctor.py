@@ -9,8 +9,8 @@ from tests.testapp.models import Author, Book
 
 
 def test_fingerprint_collapses_literals_and_in_clauses():
-    a = fingerprint_sql('SELECT * FROM "books" WHERE "id" = 42 AND "name" = 'foo'')
-    b = fingerprint_sql('SELECT * FROM "books" WHERE "id" = 99 AND "name" = 'bar'')
+    a = fingerprint_sql("SELECT * FROM \"books\" WHERE \"id\" = 42 AND \"name\" = 'foo'")
+    b = fingerprint_sql("SELECT * FROM \"books\" WHERE \"id\" = 99 AND \"name\" = 'bar'")
     assert a == b
     assert fingerprint_sql("SELECT * FROM t WHERE id IN (1, 2, 3)") == "SELECT * FROM t WHERE id IN (?)"
     assert extract_table('SELECT "id" FROM "testapp_author" WHERE "id" = 1') == "testapp_author"
@@ -22,7 +22,7 @@ def test_detects_real_orm_n_plus_one():
     assert len(names) == 4
     report = doctor.report()
     assert report.has_n_plus_one
-    n1 = [i for i in report.issues if i.kind == "n_plus_one"][0]
+    n1 = next(i for i in report.issues if i.kind == "n_plus_one")
     assert n1.count == 4
     assert "select_related" in n1.hint
 

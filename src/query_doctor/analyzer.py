@@ -114,7 +114,7 @@ def analyze_queries(
                 )
             )
 
-    for (_sql, _params), group in by_exact.items():
+    for group in by_exact.values():
         if len(group) < 2:
             continue
         first = group[0]
